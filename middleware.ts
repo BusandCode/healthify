@@ -32,7 +32,17 @@ export async function middleware(request: NextRequest) {
   )
 
   // Refresh session if expired
-  const { data: { user }, error } = await supabase.auth.getUser()
+  const { data } = await supabase.auth.getUser()
+
+  // Signed-out people go straight to sign-in. Each page checks again for itself.
+  const { pathname, search } = request.nextUrl
+  if (!data.user && (pathname.startsWith('/dashboard') || pathname === '/reset-password')) {
+    const signIn = new URL('/login', request.url)
+    signIn.searchParams.set('next', pathname + search)
+    const redirect = NextResponse.redirect(signIn)
+    response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie))
+    return redirect
+  }
 
   return response
 }

@@ -1,27 +1,23 @@
-import { Poppins } from 'next/font/google';
-import './globals.css';
+import type { Metadata, Viewport } from 'next'
+import { Anybody, Atkinson_Hyperlegible_Next } from 'next/font/google'
+import { ReactNode } from 'react'
+import './globals.css'
 
-const poppins = Poppins({
-  subsets: ['latin'],
-  display: 'swap',
-  weight: ['400', '500', '600', '700'],
-});
+const display = Anybody({ subsets: ['latin'], axes: ['wdth'], variable: '--font-anybody' })
+// Drawn by the Braille Institute for people with low vision.
+const text = Atkinson_Hyperlegible_Next({ subsets: ['latin', 'latin-ext'], variable: '--font-atkinson', adjustFontFallback: false })
 
-export const metadata = {
-  title: "Healthify",
-  description: "Developed by BusandCode",
-};
+export const metadata: Metadata = {
+  title: { default: 'Healthify: know the fee before the queue', template: '%s | Healthify' },
+  description: 'Find a hospital in Lagos by department, fee and cover, then choose a time for your visit.',
+}
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = { themeColor: '#b9d3ee' }
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={poppins.className}>
-      <body className="flex flex-col min-h-screen">
-        {children}
-      </body>
+    <html lang="en-NG" className={`${display.variable} ${text.variable}`}>
+      <body>{children}</body>
     </html>
-  );
+  )
 }
